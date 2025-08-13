@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NS Goal Planner</title>
+<link href="css/style.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="pin-protect" id="pinProtect">
+<h2>Enter PIN to access</h2>
+<input id="pinInput" placeholder="Enter PIN" type="password"/>
+<button onclick="checkPin()">Unlock</button>
+<button onclick="forgetPin()">Forget PIN?</button>
+<p id="pinMsg"></p>
+</div>
+<div class="container" id="appContent" style="display:none;"><button id="darkModeToggle" onclick="toggleDarkMode()">🌓 Toggle Dark Mode</button>
+<h1>Daily Entry - Goal Tracker</h1>
+<form id="dayForm">
+<label for="urge">Urge:</label>
+<textarea id="urge" placeholder="Urge: Haan, shaam ko aayi jab akela tha" required=""></textarea>
+<label for="control">Control:</label>
+<textarea id="control" placeholder="Control: Turant 15 pushups kiye + walk pe gaya" required=""></textarea>
+<label for="productive">Productive:</label>
+<textarea id="productive" placeholder="Productive: 1 coding chapter complete, 2 video edits" required=""></textarea>
+<label for="rating">Rating (1-10):</label>
+<input id="rating" max="10" min="1" placeholder="8" required="" type="number"/>
+<button type="submit">Save Entry</button>
+</form>
+<h2>Saved Days</h2>
+<div id="entries"></div>
+<h2>📊 Streak vs Break</h2>
+<div class="graph" id="graph"></div>
+<p>✅ Streak: <span id="streakCount">0</span> days</p>
+<p>❌ Break: <span id="breakCount">0</span> days</p>
+<h2>📅 Weekly Calendar View</h2>
+<div class="calendar" id="calendar"></div>
+<h2>📈 Weekly Rating Average</h2>
+<canvas height="100" id="ratingChart"></canvas>
+<h2>🛠 Backup &amp; Restore</h2>
+<button onclick="exportData()">Export PDF</button>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
